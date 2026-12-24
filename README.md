@@ -1,89 +1,108 @@
-# ☕ YouTube Comment Agent
+<div align="center">
 
-An AI-powered YouTube comment analysis and reply drafting
-system built with Node.js, Gemini API, and YouTube Data API v3.
+# YouTube Comment Agent
 
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)
-![Gemini](https://img.shields.io/badge/AI-Gemini-4285F4?logo=googlegemini&logoColor=white)
-![YouTube API](https://img.shields.io/badge/YouTube-Data_API_v3-FF0000?logo=youtube)
-![Status](https://img.shields.io/badge/Status-Proof_of_Concept-blue)
+**Understand your audience. Draft thoughtful replies with AI.**
+
+A lightweight command-line application for YouTube comment analysis and persona-based reply generation.
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-24-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google%20Gemini-4285F4?style=flat-square&logo=googlegemini&logoColor=white)
+![YouTube](https://img.shields.io/badge/YouTube-Data%20API%20v3-FF0000?style=flat-square&logo=youtube&logoColor=white)
+
+[Features](#features) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Project structure](#project-structure)
+
+</div>
+
+---
 
 ## Overview
 
-YouTube Comment Agent helps content creators analyze audience
-feedback and generate contextual, personalized reply drafts
-using generative AI and configurable creator personas.
+Reading and responding to YouTube comments manually takes time, especially when viewers speak different languages.
 
-This project demonstrates the integration of traditional
-software engineering with LLM-powered workflows.
+**YouTube Comment Agent** uses Google Gemini to understand what viewers are saying, determine which comments deserve a reply, and generate drafts in a configurable creator persona.
+
+This proof of concept explores how traditional backend services can work with an LLM to solve a real-world problem.
 
 ## Features
 
-- Fetch public YouTube comments using the YouTube Data API.
-- Detect comment languages, including Hindi, Hinglish and English.
-- Classify positive, negative and neutral sentiments.
-- Determine reply eligibility using configurable prompt rules.
-- Generate personalized replies using creator-inspired personas.
-- Process AI responses as structured JSON.
-- Display readable results in the terminal.
-- Keep API credentials separate from source code.
+| Capability | What it does |
+| :--- | :--- |
+| 💬 **Comment retrieval** | Fetches public comments from a YouTube video. |
+| 🌐 **Language detection** | Recognizes English, Hindi, and Hinglish comments. |
+| 🎯 **Sentiment analysis** | Identifies positive, negative, and neutral feedback. |
+| 🧠 **Reply selection** | Decides which comments are eligible for a draft using prompt rules. |
+| ✨ **Personalized replies** | Writes drafts in a configurable creator persona. |
+| 📦 **Structured output** | Processes JSON responses and displays results in the terminal. |
 
-## Architecture
+## How it works
 
 ```mermaid
-flowchart TD
-    A[YouTube Video ID] --> B[YouTube Data API]
-    B --> C[Extract Comments]
-    C --> D[Gemini Comment Analysis]
-    D --> E{Eligible for Reply?}
-    E -->|Yes| F[Persona-based Reply Generation]
-    E -->|No| G[Skip Reply]
-    F --> H[Display Results]
-    G --> H
+flowchart LR
+    A["YouTube<br/>Comments"] --> B["Gemini<br/>Analyze comments"]
+    B --> C{"Reply<br/>eligible?"}
+    C -->|Yes| D["Generate<br/>persona-based draft"]
+    C -->|No| E["Skip reply"]
+    D --> F["Terminal<br/>Output"]
+    E --> F
+
+    classDef source fill:#FEE2E2,stroke:#EF4444,color:#7F1D1D,stroke-width:1.5px;
+    classDef ai fill:#DBEAFE,stroke:#3B82F6,color:#1E3A8A,stroke-width:1.5px;
+    classDef decision fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:1.5px;
+    classDef draft fill:#DCFCE7,stroke:#16A34A,color:#14532D,stroke-width:1.5px;
+    classDef skip fill:#E2E8F0,stroke:#64748B,color:#334155,stroke-width:1.5px;
+    classDef output fill:#EDE9FE,stroke:#8B5CF6,color:#4C1D95,stroke-width:1.5px;
+
+    class A source;
+    class B ai;
+    class C decision;
+    class D draft;
+    class E skip;
+    class F output;
 ```
 
-## Tech Stack
+Gemini analyzes each comment for language, sentiment, and reply eligibility. Eligible comments receive a personalized draft; the rest are skipped for reply generation.
 
-| Technology          | Purpose                               |
-| ------------------- | ------------------------------------- |
-| JavaScript          | Application logic                     |
-| Node.js             | Runtime environment                   |
-| Google Gemini       | Comment analysis and reply generation |
-| OpenAI SDK          | OpenAI-compatible API communication   |
-| YouTube Data API v3 | Comment retrieval                     |
-
-## Project Structure
+## Example output
 
 ```text
-youtube-comment-agent/
-├── src/
-│   ├── config/
-│   │   └── client.js
-│   ├── prompts/
-│   │   ├── analysis.prompt.js
-│   │   └── reply.prompt.js
-│   ├── services/
-│   │   ├── analyze.js
-│   │   ├── reply.js
-│   │   └── youtube.js
-│   └── index.js
-├── .env.example
-├── .gitignore
-├── package.json
-├── package-lock.json
-└── README.md
+╭────────────────────────────────────────────────╮
+│  COMMENT ANALYSIS                              │
+├────────────────────────────────────────────────┤
+│  Author     @ExampleViewer                     │
+│  Language   Hinglish                           │
+│  Sentiment  Positive                           │
+╰────────────────────────────────────────────────╯
+
+Comment
+  Bhai, bahut acchi video banayi!
+
+AI reply draft
+  Bahut shukriya dost! Keep coding. ☕
 ```
 
-## Getting Started
+> [!NOTE]
+> This is illustrative output. The agent generates reply drafts only; it does not automatically publish them.
 
-### Prerequisites
+## Tech stack
 
-- Node.js 24 or compatible version
-- YouTube Data API key
-- Google Gemini API key
+| Technology | Role |
+| :--- | :--- |
+| JavaScript · Node.js | Application logic and runtime |
+| Google Gemini | Language, sentiment, and reply generation |
+| OpenAI SDK | Connects to Gemini through its OpenAI-compatible API |
+| YouTube Data API v3 | Retrieves video comments |
 
-### Installation
+## Quick start
+
+**1. Prerequisites**
+
+- Node.js 24 or a compatible version
+- [YouTube Data API key](https://console.cloud.google.com/)
+- [Gemini API key](https://aistudio.google.com/apikey)
+
+**2. Clone the repository**
 
 ```bash
 git clone https://github.com/Ashishjha013/youtube-comment-agent.git
@@ -91,7 +110,7 @@ cd youtube-comment-agent
 npm ci
 ```
 
-### Environment Configuration
+**3. Configure environment variables**
 
 Create a `.env` file using `.env.example` as a reference.
 
@@ -100,77 +119,54 @@ YOUTUBE_API_KEY=your_youtube_api_key
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Get your API keys from:
+Never commit your API keys or `.env` file.
 
-- [Google Cloud Console](https://console.cloud.google.com/)
-- [Google AI Studio](https://aistudio.google.com/apikey)
+**4. Run the agent**
 
-### Run the Application
-
-Set your desired YouTube video ID in `src/index.js`.
+Set your desired YouTube video ID in `src/index.js`, then run:
 
 ```bash
 node --env-file=.env src/index.js
 ```
 
-## Example Output
+## Project structure
 
 ```text
-────────────────────────────────────
-Author: @ExampleViewer
-Language: Hinglish
-Sentiment: positive
-Comment: Bhai, bahut acchi video banayi!
-AI Draft: Bahut shukriya dost! Keep coding. ☕
-────────────────────────────────────
+src/
+├── config/
+│   └── client.js           # AI client configuration
+├── prompts/
+│   ├── analysis.prompt.js  # Analysis instructions
+│   └── reply.prompt.js     # Persona and reply instructions
+├── services/
+│   ├── analyze.js          # Comment analysis
+│   ├── reply.js            # Reply generation
+│   └── youtube.js          # YouTube API integration
+└── index.js                # Application entry point
 ```
 
-## Engineering Concepts
+## Engineering highlights
 
-- Prompt engineering
-- Few-shot prompting
-- Persona-based prompting
-- Structured JSON responses
-- Sentiment classification
-- Conditional AI workflows
-- Asynchronous programming
-- REST API integration
-- Separation of concerns
-- Environment variable management
+- **Prompt engineering** — few-shot and persona-based prompting.
+- **Structured AI responses** — JSON for programmatic processing.
+- **Modular design** — separates API services, prompts, and configuration.
+- **Backend integration** — asynchronous JavaScript and external REST APIs.
 
-## Current Limitations
+## Scope & limitations
 
-- Retrieves a limited page of top-level comments.
-- AI classifications may occasionally be inaccurate.
-- Requires external API access and available quota.
-- Reply drafts require human review.
-- Does not automatically publish YouTube replies.
+- Fetches a limited page of top-level comments.
+- AI analysis and reply drafts may be inaccurate.
+- Requires valid API credentials and available quota.
+- Drafts must be reviewed before posting. Use creator personas with appropriate permission.
 
-## Roadmap
-
-- [ ] Comment pagination and nested replies
-- [ ] Configurable video IDs through CLI arguments
-- [ ] Structured output validation
-- [ ] Error handling and retry mechanisms
-- [ ] Batch comment processing
-- [ ] Prompt evaluation and testing
-- [ ] Interactive creator dashboard
-
-## Responsible AI
-
-This is an educational proof of concept. Generated responses
-are AI-assisted drafts, not statements made by the actual
-creator. Review drafts before publishing and use creator
-personas with appropriate authorization.
-
-## Author
-
-**Ashish Jha**
-
-Full-Stack Developer | Generative AI Learner
-
-[GitHub](https://github.com/Ashishjha013)
+**Potential improvements:** pagination, JSON schema validation, API retries, and prompt evaluation.
 
 ---
 
-Built with curiosity, engineering principles, and chai. ☕
+<div align="center">
+
+**[Ashish Jha](https://github.com/Ashishjha013)**
+
+Full-Stack Developer · Generative AI Learner
+
+</div>
